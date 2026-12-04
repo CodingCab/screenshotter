@@ -5,8 +5,8 @@ the mouse is on into the clipboard, with the camera sound.
 
 ## Install
 
-Download [Screenshotter.zip](https://downloads-myshiptown-com.hel1.your-objectstorage.com/Screenshotter/Screenshotter.zip),
-unzip it and drag Screenshotter.app into Applications. It is signed ad hoc, not notarised, so
+Download [Screenshotter.dmg](https://downloads-myshiptown-com.hel1.your-objectstorage.com/Screenshotter/Screenshotter.dmg),
+open it and drag Screenshotter into Applications. It is signed ad hoc, not notarised, so
 the first time macOS refuses to open it: right-click the app, choose Open, then Open again. Or
 from Terminal:
 
