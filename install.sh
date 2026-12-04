@@ -2,12 +2,10 @@
 # Builds Screenshotter from source and installs it into /Applications.
 # Needs the Xcode command line tools (xcode-select --install) on macOS 13 or newer.
 set -euo pipefail
-
 cd "$(dirname "$0")"
 
 APP_NAME="Screenshotter"
-BUILD_DIR="build"
-APP="$BUILD_DIR/$APP_NAME.app"
+APP="build/$APP_NAME.app"
 DEST="/Applications/$APP_NAME.app"
 
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -17,21 +15,7 @@ if ! xcode-select -p >/dev/null 2>&1; then
     exit 1
 fi
 
-ARCH="$(uname -m)"
-echo "Building $APP_NAME for $ARCH..."
-rm -rf "$BUILD_DIR"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-
-swiftc -O \
-    -target "$ARCH-apple-macos13.0" \
-    -o "$APP/Contents/MacOS/$APP_NAME" \
-    Sources/*.swift
-
-cp Info.plist "$APP/Contents/Info.plist"
-echo -n "APPL????" > "$APP/Contents/PkgInfo"
-
-# Ad-hoc signature so the Screen Recording permission sticks between rebuilds.
-codesign --force --deep --sign - "$APP"
+./build.sh
 
 echo "Installing to $DEST..."
 osascript -e "tell application \"$APP_NAME\" to quit" >/dev/null 2>&1 || true
